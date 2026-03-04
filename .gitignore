@@ -1,0 +1,25 @@
+# =================================
+# LLVM / compilation artifacts
+# =================================
+
+*.ll
+*.s
+*.lets.s
+*.lets.clean.s
+*.final.s
+
+# manifests and auto maps
+*.manifest.json
+state_map.auto.json
+
+# generated demo outputs
+calls_demo.*
+test_stack.lets.s
+
+
+
+
+
+
+
+
