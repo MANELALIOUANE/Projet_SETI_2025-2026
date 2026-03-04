@@ -1,25 +1,31 @@
-# =================================
-# LLVM / compilation artifacts
-# =================================
-
+# LLVM generated files
 *.ll
 *.s
 *.lets.s
 *.lets.clean.s
 *.final.s
 
-# manifests and auto maps
+# manifests
 *.manifest.json
 state_map.auto.json
 
-# generated demo outputs
-calls_demo.*
+# generated demo files
+calls_demo.ll
+calls_demo.s
+calls_demo.callsave.s
+test_stack.ll
+test_stack.s
 test_stack.lets.s
 
+# folders
+build/
+dot_files/
+png_files/
+deliver/
 
+# backups
+*.bak
 
-
-
-
-
-
+# editor
+*.swp
+*~
