@@ -27,7 +27,7 @@ PNG_DIR=png_files
 # When building LETS, compile without main
 lets: CDEFS += -DLETS_NO_MAIN
 
-# ✅ Default to auto map so "make test" works out of the box
+# Default to auto map so "make test" works out of the box
 STATE_MAP ?= auto
 
 # ===== Auto state map (R200+) =====
@@ -179,7 +179,7 @@ check-calls: $(CALLS_OUT)
 	@test -z "$$(grep -nE '^[^#]*\b(sw|lw|sd|ld)\b.*\(\s*sp\s*\)' $(CALLS_OUT) | head)" || (echo "ERROR: sp-memory still present" && exit 1)
 	@echo "== Checking calls-demo still has calls/ret =="
 	@test -n "$$(grep -nE '\b(call|jal|ret)\b' $(CALLS_OUT) | head)" || (echo "ERROR: no call/ret found" && exit 1)
-	@echo "OK ✅ calls without stack patterns: $(CALLS_OUT)"
+	@echo "OK  calls without stack patterns: $(CALLS_OUT)"
 
 # =========================
 # Stack demo: validate stack_elim works (test_stack.c -> test_stack.s -> test_stack.lets.s)
@@ -206,7 +206,7 @@ $(STACK_OUT): $(STACK_S) tools/lets_stack_elim.py
 check-stack-demo: $(STACK_OUT)
 	@echo "== Checking stack-demo has no stack frame patterns =="
 	@test -z "$$(grep -nE '^[^#]*addi[[:space:]]+sp|^[^#]*-[0-9]+\(\s*s0\s*\)|^[^#]*\(\s*sp\s*\)' $(STACK_OUT) | head)" || (echo "ERROR: stack patterns still present in $(STACK_OUT)" && exit 1)
-	@echo "OK ✅ stack-elim validated on: $(STACK_OUT)"
+	@echo "OK  stack-elim validated on: $(STACK_OUT)"
 
 # =========================
 # One-shot test target (Milestone: industrialization)
